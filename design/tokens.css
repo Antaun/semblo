@@ -22,6 +22,7 @@
   --hero-size-phone: 42px; /* Landing headline below 900px wide. */
   --hero-size-wide: 76px; /* Landing headline from 900px wide. */
   --title-size: 24px; /* Landing section titles. */
+  --shape-size-wide: 72px; /* Sound shape in the desktop results list. */
   --font-display: 'Unbounded', system-ui, sans-serif;
   --font-body: 'Figtree', system-ui, sans-serif;
   --text-hero: 800 42px/44px var(--font-display); /* Landing headline only; 76px from 900px wide. */

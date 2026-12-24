@@ -14,7 +14,6 @@ from semblo.audio import load_audio, split_windows
 from semblo.download_audio import DATA, clip_name
 
 
-
 def output_dir(model_name):
     """Keep each model's vectors apart, so resuming can never mix two models."""
     return DATA / "embeddings" / model_name

@@ -15,26 +15,11 @@ from semblo.shapes import error_message, loading, loudness
 
 ROOT = Path(__file__).parent
 EXAMPLES = ["calm piano for a rainy evening", "upbeat dance", "warm folk guitar", "dreamy synths at night"]
-HOW = """
-**Semblo listens to all {TRACKS} free tracks, then matches your words or clip by sound alone.** Titles and genre tags are never used.
-
-1. An AI model called CLAP has learned, from many recordings paired with descriptions, to turn both sounds and words into lists of numbers. Things that sound alike get similar numbers.
-2. Every track here was turned into numbers ahead of time, from a 30 second clip.
-3. Your description, or your clip, is turned into numbers the same way. The five closest tracks are shown.
-
-**Similarity** says how close the numbers are. 1 would be identical. Compare it within one search only: typed descriptions usually score lower than uploaded clips.
-
-It gets things wrong, especially with several details at once, such as an instrument and a voice.
-
-Uploaded clips are used for one search and then deleted. Only the first 30 seconds are used.
-"""
-
 REPO = dataset_id(os.environ)
 if REPO:
     fetch_library(REPO)
 clap = Clap(DEFAULT_MODEL)
 vectors, tracks = load_library(DEFAULT_MODEL)
-HOW = HOW.replace("{TRACKS}", f"{len(tracks):,}")
 if not REPO:
     gr.set_static_paths(paths=[DATA / "fma_small"])
 
@@ -115,7 +100,7 @@ def remove_clip(path):
 
 
 # bring the new results into view, without animation for people who ask for less motion
-SCROLL = """() => document.getElementById('results').scrollIntoView({
+SCROLL = """() => matchMedia('(max-width: 899px)').matches && document.getElementById('results').scrollIntoView({
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})"""
 
 with gr.Blocks(title="Semblo", delete_cache=(600, 600)) as demo:
@@ -138,10 +123,9 @@ with gr.Blocks(title="Semblo", delete_cache=(600, 600)) as demo:
             upload = gr.Button("Upload a clip", elem_id="upload")
             upload_landing = gr.Button("or upload a clip", elem_id="upload-landing")
             examples = [gr.Button(example, elem_id=f"ex{i}") for i, example in enumerate(EXAMPLES)]
+        gr.HTML('<a class="sb-link" href="#sb-how">How it works</a>', elem_id="how-link")
     gr.HTML(landing.examples(EXAMPLES, EXAMPLE_SHAPES), elem_id="landing-more")
     output = gr.HTML(elem_id="results")
-    with gr.Accordion("How it works", open=False, elem_id="how"):
-        gr.Markdown(HOW)
     gr.HTML(landing.how_it_works(len(tracks)), elem_id="landing-how")
     gr.HTML('<footer>A non-commercial student project. Music from the '
             '<a href="https://github.com/mdeff/fma" target="_blank" rel="noopener noreferrer">FMA dataset</a>, '

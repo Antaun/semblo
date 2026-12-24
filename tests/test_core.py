@@ -11,7 +11,12 @@ from semblo.sanity import near_identical
 from semblo.search import top_k
 
 sec = SAMPLE_RATE
-lengths = lambda n: [len(w) for w in split_windows(np.zeros(n))]
+
+
+def lengths(n):
+    return [len(w) for w in split_windows(np.zeros(n))]
+
+
 assert lengths(30 * sec) == [10 * sec] * 3
 assert lengths(30 * sec - 100) == [10 * sec, 10 * sec, 10 * sec - 100]
 assert lengths(20 * sec + 100) == [10 * sec] * 2, "a sliver under 1 s is dropped"

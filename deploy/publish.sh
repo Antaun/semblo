@@ -21,7 +21,7 @@ case "${1:-}" in
     $HF repos create "$OWNER/semblo" --repo-type space --space-sdk gradio --exist-ok
     $HF upload "$OWNER/semblo" . . --repo-type space \
       --include "app.py" --include "style.css" --include "design/*.css" --include "player.js" --include "requirements.txt" \
-      --include "README.md" --include "semblo/*.py" --include "reports/evaluation.png" ;;
+      --include "README.md" --include "semblo/*.py" --include "reports/*" --include "docs/images/*.png" ;;
   *)
     echo "Usage: sh deploy/publish.sh dataset|space"; exit 1 ;;
 esac

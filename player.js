@@ -2,20 +2,36 @@
 const card = (el) => el.closest?.(".sb-card");
 const part = (el, selector) => card(el).querySelector(selector);
 
-// white card + needle: the needle sits further out the lower the match ranks
+const deck = () => document.querySelector("#results .sb-deck");
+const chosenAudio = () => deck()?.querySelector(".sb-card-selected audio");
+const percent = (audio) => (audio.duration ? (audio.currentTime / audio.duration) * 100 : 0);
+
+function position(value) {
+  const seek = deck().querySelector(".seek");
+  seek.value = value;
+}
+
+// radius, pivot and needle height of the phone and desktop records
+const RECORDS = { small: [88, 10, 140, 322, 40, 30, 100, 135], large: [145, 32, 300, 650, 60, 75, 175, 300] };
+
+// white card, title and needles: the needle sits further out the lower the match ranks
 function select(chosen) {
   const cards = [...chosen.parentElement.children];
   cards.forEach((c) => c.classList.toggle("sb-card-selected", c === chosen));
-  const record = document.querySelector("#results .sb-turntable");
-  if (!record) return;
   const rank = cards.indexOf(chosen) + 1;
-  const radius = 88 + (rank - 1) * 10;
-  const x = 140 + radius;
-  record.querySelector(".ring").setAttribute("r", radius);
-  record.querySelector(".arm").setAttribute("d", `M322 40L${x + 30} 100L${x} 135`);
-  record.querySelector(".needle").setAttribute("cx", x);
-  record.querySelector("text").textContent = rank;
-  record.setAttribute("aria-label", "Needle at match number " + rank);
+  deck().querySelectorAll(".sb-turntable").forEach((record) => {
+    const [ring, step, centre, px, py, elbowX, elbowY, y] = RECORDS[record.matches(".sb-turntable-large") ? "large" : "small"];
+    const radius = ring + (rank - 1) * step;
+    const x = centre + radius;
+    record.querySelector(".ring").setAttribute("r", radius);
+    record.querySelector(".arm").setAttribute("d", `M${px} ${py}L${x + elbowX} ${elbowY}L${x} ${y}`);
+    record.querySelector(".needle").setAttribute("cx", x);
+    record.querySelector("text").textContent = rank;
+    record.setAttribute("aria-label", "Needle at match number " + rank);
+  });
+  deck().querySelector(".sb-deck-title").textContent = chosen.querySelector("h3").textContent;
+  deck().querySelector(".deck-artist").textContent = chosen.dataset.artist;
+  position(percent(chosen.querySelector("audio")));
 }
 
 function show(audio, playing) {
@@ -28,7 +44,7 @@ document.addEventListener("click", (event) => {
   const proxy = event.target.closest("[data-click]");
   if (proxy) return document.querySelector(proxy.dataset.click)?.click();
   const chosen = event.target.closest("#results .results .sb-card");
-  if (!chosen || event.target.closest("a, input")) return;
+  if (!chosen || event.target.closest("a")) return;
   select(chosen);
   if (!event.target.closest(".sb-shape-btn")) return;
   const audio = chosen.querySelector("audio");
@@ -38,9 +54,8 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("input", (event) => {
-  if (!event.target.matches(".seek")) return;
-  const audio = part(event.target, "audio");
-  event.target.style.setProperty("--done", event.target.value + "%");
+  if (!event.target.matches("#results .seek")) return;
+  const audio = chosenAudio();
   if (audio.duration) audio.currentTime = (event.target.value / 100) * audio.duration;
 });
 
@@ -54,10 +69,5 @@ document.addEventListener("pause", (event) => {
   if (card(event.target)) show(event.target, false);
 }, true);
 document.addEventListener("timeupdate", (event) => {
-  const audio = event.target;
-  if (!card(audio) || !audio.duration) return;
-  const percent = (audio.currentTime / audio.duration) * 100;
-  const seek = part(audio, ".seek");
-  seek.value = percent;
-  seek.style.setProperty("--done", percent + "%");
+  if (event.target === chosenAudio()) position(percent(event.target));
 }, true);
