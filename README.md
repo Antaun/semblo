@@ -5,6 +5,7 @@ sdk_version: 6.34.0
 python_version: "3.13"
 app_file: app.py
 pinned: false
+license: mit
 ---
 
 # Semblo
@@ -190,6 +191,8 @@ sh deploy/publish.sh space
 
 ## Licences and privacy
 
+- The code is under the [MIT License](LICENSE). It does not cover the music, the CLAP model or the
+  FMA metadata, which keep their own licences.
 - Each track keeps its own licence, shown on its card with a link to the source.
 - Of the 7,977 licence-approved tracks, 2,789 are NoDerivatives and are marked `sync_ok = False`: do
   not use them as backing for video. Many others are NonCommercial. Check the card before reusing
