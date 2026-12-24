@@ -38,19 +38,33 @@ def sound_shape(levels, title):
 <path class="icon-pause" d="M24.8 24h2.4v8h-2.4zM28.8 24h2.4v8h-2.4z" fill="var(--navy)"/></svg></button>"""
 
 
-def turntable():
+# radius step per rank, drawing size and pivot for the phone and desktop records
+RECORDS = {
+    False: dict(cls="", view="0 0 358 270", c=(140, 135), disc=134, grooves=range(58, 129, 10), groove=1,
+                ring=88, ring_width=2, dash="3 5", label=50, text=(124, 22), hole=(140, 5),
+                pivot=(322, 40, 24, 9), elbow=(30, 100), arm=7, needle=(9, 3)),
+    True: dict(cls=" sb-turntable-large", view="0 0 700 602", c=(300, 300), disc=296, grooves=range(122, 290, 14),
+               groove=1.5, ring=145, ring_width=3, dash="4 8", label=104, text=(276, 44), hole=(300, 7),
+               pivot=(650, 60, 34, 13), elbow=(75, 175), arm=10, needle=(13, 4)),
+}
+
+
+def turntable(large=False):
     """The record with its needle on match 1; player.js moves it to the selected card."""
-    grooves = "".join(f'<circle cx="140" cy="135" r="{r}" fill="none" stroke="var(--groove)"/>'
-                      for r in (128, 118, 108, 98, 88, 78, 68, 58))
-    return f"""<svg class="sb-turntable" width="358" height="270" viewBox="0 0 358 270" role="img" aria-label="Needle at match number 1">
-<circle cx="140" cy="135" r="134" fill="var(--navy)"/>{grooves}
-<circle class="ring" cx="140" cy="135" r="88" fill="none" stroke="var(--coral)" stroke-width="2" stroke-dasharray="3 5"/>
-<circle cx="140" cy="135" r="50" fill="var(--coral)"/>
-<text x="140" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="var(--navy)">1</text>
-<circle cx="140" cy="140" r="5" fill="var(--navy)"/>
-<path class="arm" d="M322 40L258 100L228 135" fill="none" stroke="var(--white)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="322" cy="40" r="24" fill="var(--white)"/><circle cx="322" cy="40" r="9" fill="var(--navy)"/>
-<circle class="needle" cx="228" cy="135" r="9" fill="var(--coral)" stroke="var(--white)" stroke-width="3"/></svg>"""
+    r = RECORDS[large]
+    (cx, cy), (px, py, outer, inner) = r["c"], r["pivot"]
+    x = cx + r["ring"]
+    grooves = "".join(f'<circle cx="{cx}" cy="{cy}" r="{g}" fill="none" stroke="var(--groove)" stroke-width="{r["groove"]}"/>'
+                      for g in r["grooves"])
+    return f"""<svg class="sb-turntable{r['cls']}" viewBox="{r['view']}" role="img" aria-label="Needle at match number 1">
+<circle cx="{cx}" cy="{cy}" r="{r['disc']}" fill="var(--navy)"/>{grooves}
+<circle class="ring" cx="{cx}" cy="{cy}" r="{r['ring']}" fill="none" stroke="var(--coral)" stroke-width="{r['ring_width']}" stroke-dasharray="{r['dash']}"/>
+<circle cx="{cx}" cy="{cy}" r="{r['label']}" fill="var(--coral)"/>
+<text x="{cx}" y="{r['text'][0]}" text-anchor="middle" font-size="{r['text'][1]}" font-weight="800" fill="var(--navy)">1</text>
+<circle cx="{cx}" cy="{r['hole'][0] if large else 140}" r="{r['hole'][1]}" fill="var(--navy)"/>
+<path class="arm" d="M{px} {py}L{x + r['elbow'][0]} {r['elbow'][1]}L{x} {cy}" fill="none" stroke="var(--white)" stroke-width="{r['arm']}" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="{px}" cy="{py}" r="{outer}" fill="var(--white)"/><circle cx="{px}" cy="{py}" r="{inner}" fill="var(--navy)"/>
+<circle class="needle" cx="{x}" cy="{cy}" r="{r['needle'][0]}" fill="var(--coral)" stroke="var(--white)" stroke-width="{r['needle'][1]}"/></svg>"""
 
 
 def loading():

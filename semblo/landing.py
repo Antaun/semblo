@@ -45,4 +45,4 @@ def how_it_works(track_count):
              ("Five come back", "Play them, check the licence and open the source.")]
     items = "".join(f'<li><span aria-hidden="true">{n}</span><strong>{title}</strong><p>{text}</p></li>'
                     for n, (title, text) in enumerate(steps, 1))
-    return f'<section class="sb sb-how"><h2>How it works</h2><ol>{items}</ol></section>'
+    return f'<section class="sb sb-how" id="sb-how"><h2>How it works</h2><ol>{items}</ol></section>'
