@@ -1,0 +1,22 @@
+# Search phrases for the evaluation. Edit freely before you start marking.
+# One per line as "category: phrase". Lines starting with # are ignored.
+mood: sad and lonely music
+mood: happy, cheerful tune
+mood: dark and tense atmosphere
+mood: peaceful and relaxing
+mood: angry, aggressive music
+instrument: solo piano
+instrument: acoustic guitar
+instrument: heavy distorted electric guitar
+instrument: violin and strings
+instrument: a singer with a soft voice
+tempo: slow ballad
+tempo: fast, frantic drumming
+tempo: upbeat dance beat
+tempo: laid-back, slow groove
+tempo: driving, steady rhythm
+setting: music for studying late at night
+setting: a party in a club
+setting: a road trip on a sunny day
+setting: background music for a documentary about space
+setting: a quiet coffee shop

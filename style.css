@@ -1,0 +1,123 @@
+/* Gradio glue. Colours, type and components come from design/tokens.css and design/bundle.css. */
+:root, .dark {
+  --body-background-fill: var(--cobalt); --body-text-color: var(--white); --body-text-color-subdued: var(--white);
+  --background-fill-primary: transparent; --background-fill-secondary: transparent;
+  --block-background-fill: transparent; --block-border-color: transparent; --border-color-primary: var(--white);
+  --input-background-fill: transparent; --input-placeholder-color: #5b6090; --color-accent: var(--cobalt);
+  --link-text-color: var(--white);
+}
+html, body, gradio-app { background: #2533b0 !important; color-scheme: light; }
+.gradio-container { max-width: 480px !important; margin: 0 auto !important; padding: var(--space-20) var(--space-16) !important; font: var(--text-body); color: var(--white); }
+.gradio-container .column, .gradio-container main { gap: var(--space-12); }
+.gradio-container .block, .gradio-container .form, .gradio-container .html-container { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.gradio-container h1.wordmark { margin: 0; color: var(--white); }
+
+#search { gap: var(--space-4); flex-wrap: nowrap; align-items: center; background: var(--white); border-radius: var(--radius-pill); padding: var(--space-4); }
+#search:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+#search .form { flex: 1; min-width: 0; }
+#ask textarea, #ask input { border: 0; box-shadow: none; outline: 0; background: transparent; color: var(--navy); font: var(--text-input); padding: 10px var(--space-16); resize: none; }
+#ask textarea { height: var(--control-height) !important; overflow: hidden; white-space: nowrap; }
+
+.gradio-container button#spin, .gradio-container #clip-ready button, .gradio-container #examples button {
+  flex: 0 0 auto; width: auto; min-width: 0; min-height: var(--control-height); border-radius: var(--radius-pill);
+  white-space: nowrap; box-shadow: none; }
+.gradio-container button#spin, .gradio-container #clip-ready button.primary { background: var(--navy); color: var(--white); border: 0; padding: 0 20px; font: var(--text-action); }
+.gradio-container #examples { gap: var(--space-8); flex-wrap: wrap; }
+.gradio-container #examples button { background: transparent; color: var(--white); border: 1.5px solid var(--white); padding: 0 var(--space-12); font: var(--text-body); }
+.gradio-container #examples button#upload { background: var(--white); color: var(--cobalt); font-weight: 600; }
+.gradio-container button:focus-visible, .gradio-container a:focus-visible, .seek:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+#clip-idle p { margin: 0; text-align: center; font: var(--text-meta); }
+.gradio-container #clip { border: 2px dashed var(--white); border-radius: var(--radius-card); overflow: hidden; }
+#clip * { color: var(--white); }
+.gradio-container #clip-ready { background: var(--white); color: var(--navy); }
+#clip-ready .sb-file-name { color: var(--navy); }
+.gradio-container #clip-ready button.quiet { color: var(--navy); background: transparent; border: 1.5px solid var(--navy); padding: 0 var(--space-12); }
+.gradio-container #clip-ready :focus-visible { outline-color: var(--cobalt); }
+
+#results { scroll-margin-top: var(--space-12); min-height: 0; }
+.hidden-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.record { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; margin-bottom: var(--space-12); }
+.record p { margin: 0; font: var(--text-meta); color: var(--white); }
+.record text { font-family: var(--font-body); }
+#results ol.results { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-12); }
+#results li.sb-card { margin: 0; padding: 10px; cursor: pointer; }
+.sb-card * { color: inherit; }
+.sb-card h3 { margin: 0; font: inherit; overflow-wrap: anywhere; }
+.sb-card a { display: inline; margin: 0 !important; padding: 0 !important; text-decoration: underline; }
+.sb-shape-btn .icon-pause, .sb-shape-btn.playing .icon-play { display: none; }
+.sb-shape-btn.playing .icon-pause { display: inline; }
+.seek { display: none; margin: var(--space-8) 0 0; height: 24px; appearance: none; background: transparent; cursor: pointer; --done: 0%; }
+.sb-card-selected .seek { display: block; }
+.seek::-webkit-slider-runnable-track { height: 6px; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--cobalt) var(--done), #ccd2ea var(--done)); }
+.seek::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -4px; border-radius: 50%; background: var(--cobalt); }
+.seek::-moz-range-track { height: 6px; border-radius: var(--radius-pill); background: #ccd2ea; }
+.seek::-moz-range-progress { height: 6px; border-radius: var(--radius-pill); background: var(--cobalt); }
+.seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--cobalt); }
+
+.sb-loading .quick, .sb-loading .slow { display: block; }
+.sb-loading .slow { visibility: hidden; height: 0; animation: reveal 0s 6s forwards; }
+.sb-loading .quick { animation: hide 0s 6s forwards; }
+@keyframes hide { to { visibility: hidden; height: 0; } }
+@keyframes reveal { to { visibility: visible; height: auto; } }
+.sb-status strong, .sb-status div { color: var(--navy); }
+.gradio-container .sb-status button { color: var(--white); }
+
+.gradio-container #how { border-top: 1px solid var(--white); border-radius: 0; padding-top: var(--space-8); }
+.gradio-container #how * { color: var(--white); }
+.gradio-container button.label-wrap { min-height: var(--control-height); font: var(--text-heading); }
+footer { font: var(--text-meta); color: var(--white); }
+footer a { color: var(--white); text-decoration: underline; }
+.gradio-container .main.app { padding: 0; }
+footer a { display: inline; margin: 0; padding: 0; }
+.gradio-container footer a { margin: 0 !important; padding: 0 !important; }
+
+/* Landing page until something appears in #results; then the straight, narrow results screen. */
+#hero-top, #hero-top *:not(.sb-record, .sb-record *, .intro) { position: static; }
+.gradio-container h1.wordmark a { color: inherit; text-decoration: none; margin: 0 !important; padding: 0 !important; }
+
+.gradio-container:has(#results .sb) :is(#landing-more, #landing-how, #upload-landing, #hero .sb-record, #hero .intro) { display: none; }
+.gradio-container:has(#results .sb) #hero { padding: 0; overflow: visible; min-height: 0; }
+
+.gradio-container:not(:has(#results .sb)) { max-width: none !important; padding: 0 !important; }
+.gradio-container:not(:has(#results .sb)) :is(h1.wordmark, #how, #upload, #examples button[id^="ex"]) { display: none; }
+.gradio-container:not(:has(#results .sb)) main > .column { gap: 0; }
+.gradio-container:not(:has(#results .sb)) #results { display: none; }
+.gradio-container:not(:has(#results .sb)) #hero > :not(#hero-top) { position: relative; z-index: 1; max-width: 600px; }
+.gradio-container:not(:has(#results .sb)) #search { border: 4px solid var(--navy); padding: 6px; }
+.gradio-container:not(:has(#results .sb)) button#spin { background: var(--coral); color: var(--navy); height: 48px; padding: 0 24px; font: 800 15px var(--font-display); }
+.gradio-container #examples button#upload-landing { height: 48px; padding: 0 20px; background: var(--cobalt); border: 2px dashed var(--white); font-size: 15px; font-weight: 600; }
+
+#hero .intro { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; max-width: 600px; }
+#hero .intro .sb-wordmark { font-size: 22px; color: var(--white); }
+#hero .intro h1 { margin: 220px 0 0; max-width: 9em; font: 800 var(--hero-size-phone)/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--white); }
+#hero .intro h1 span { color: var(--coral); }
+#hero .intro p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--white); }
+#hero .sb-record text { font-family: var(--font-display); }
+
+.try { padding: var(--space-16) 20px 32px; }
+.try h2 { margin: 0 0 var(--space-16); font: 800 var(--title-size) var(--font-display); color: var(--white); }
+.try .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#landing-how h2, #landing-how li strong, #landing-how li p { color: var(--navy); }
+#landing-how li span { color: var(--cobalt); }
+#landing-how ol { margin: 0; padding: 0; list-style: none; }
+#landing-how li { margin: 0; }
+.gradio-container:not(:has(#results .sb)) footer { padding: var(--space-16) 20px; }
+
+@media (min-width: 900px) {
+  #hero .intro { gap: 26px; }
+  #hero .intro .sb-wordmark { font-size: 28px; }
+  #hero .intro h1 { margin-top: 40px; font-size: var(--hero-size-wide); }
+  #hero .intro p { font-size: 21px; }
+  .try { padding: var(--space-16) 80px 56px; }
+  .try .cards { grid-template-columns: repeat(4, 1fr); }
+  #results:not(:has(.sb)) ~ * footer { padding-inline: 80px; }
+}
+/* the mood band runs off the edge on purpose; keep it from widening the page */
+.gradio-container, .gradio-container .main, .gradio-container .wrap, .gradio-container main, .gradio-container main > .column { min-width: 0; max-width: 100%; }
+#landing-more { min-width: 0; width: 100%; overflow: hidden; }
+gradio-app, .gradio-container { width: 100% !important; min-width: 0 !important; overflow-x: clip; }
+.gradio-container .sb-example span { color: inherit; }
+#hero h1.wordmark { margin: 0; max-width: none; font: var(--text-wordmark); letter-spacing: 0; }
+.gradio-container #how .label-wrap .icon { width: 1em !important; height: 1em !important; line-height: 1; align-self: center; flex: none; text-align: center; }
+.gradio-container #how .label-wrap { align-items: center; } .gradio-container #how .label-wrap span:not(.icon) { height: auto !important; align-self: center; }

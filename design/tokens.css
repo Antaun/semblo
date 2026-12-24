@@ -1,0 +1,91 @@
+/* Semblo design system — generated from tokens.json */
+:root, [data-theme="cobalt"] {
+  --cobalt: #2533b0; /* Page background. Text and link colour on white. */
+  --navy: #10153f; /* Record, resting track cards, primary button. Text on coral and on white. */
+  --coral: #ee8262; /* Accent: record label, sound shapes, needle, ring. Carries navy text; never text on white. */
+  --white: #ffffff; /* Text on cobalt and navy. Search bar, selected card, tonearm. */
+  --groove: #2a3270; /* Decorative groove lines on the record only. Not for text or meaningful borders. */
+  --link-hover: #ffe0d8; /* Link hover on cobalt and navy. */
+  --focus-ring: var(--coral); /* 3px keyboard focus outline on cobalt and navy. On white surfaces use cobalt. */
+}
+:root {
+  --space-4: 4px; /* Inside the search bar. */
+  --space-8: 8px; /* Between chips. */
+  --space-12: 12px; /* Between cards and page blocks; gap inside a card. */
+  --space-16: 16px; /* Page side padding. */
+  --space-20: 20px; /* Page top and bottom padding. */
+  --radius-card: 14px; /* Track cards. */
+  --radius-pill: 999px; /* Buttons, chips, search bar. */
+  --control-height: 44px; /* Minimum height of anything tappable. */
+  --shape-size: 56px; /* Sound shape in a track card. */
+  --page-width: 390px; /* Design width of the single column. */
+  --hero-size-phone: 42px; /* Landing headline below 900px wide. */
+  --hero-size-wide: 76px; /* Landing headline from 900px wide. */
+  --title-size: 24px; /* Landing section titles. */
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --text-hero: 800 42px/44px var(--font-display); /* Landing headline only; 76px from 900px wide. */
+  --text-wordmark: 800 28px/36px var(--font-display); /* The name at the top of the page, lowercase. */
+  --text-heading: 500 16px/24px var(--font-display); /* Section headings. */
+  --text-action: 500 14px/20px var(--font-display); /* The search button. */
+  --text-input: 600 16px/24px var(--font-body); /* Search field. 16px stops phones zooming on focus. */
+  --text-track-title: 700 16px/23px var(--font-body); /* Track title and score. */
+  --text-body: 400 14px/22px var(--font-body); /* Explanations, chips. */
+  --text-meta: 400 13px/19px var(--font-body); /* Artist, genre, licence, captions. */
+}
+.hero {
+  font-family: var(--font-display);
+  font-size: 42px;
+  line-height: 44px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.action {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.input {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.track-title {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 23px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.meta {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
