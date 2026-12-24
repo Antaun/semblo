@@ -13,8 +13,8 @@ METHODS = {"semblo": "Semblo (listens to the audio)", "keyword": "Keyword search
 
 def read_queries(path=QUERIES):
     """Read "category: phrase" lines, ignoring comments and blank lines."""
-    lines = [l.strip() for l in Path(path).read_text().splitlines()]
-    rows = [l.split(":", 1) for l in lines if l and not l.startswith("#")]
+    lines = [line.strip() for line in Path(path).read_text().splitlines()]
+    rows = [line.split(":", 1) for line in lines if line and not line.startswith("#")]
     return pd.DataFrame([(c.strip(), q.strip()) for c, q in rows], columns=["category", "query"])
 
 

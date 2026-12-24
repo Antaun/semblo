@@ -1,0 +1,4 @@
+# pinned rule set, so a newer ruff does not change what passes
+[lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]  # long lines are mostly SVG and HTML strings
