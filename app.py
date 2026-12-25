@@ -144,7 +144,8 @@ with gr.Blocks(title="Semblo", delete_cache=(600, 600)) as demo:
 
 
 if __name__ == "__main__":
-    demo.launch(max_file_size="15mb", css_paths=[ROOT / "design/tokens.css", ROOT / "design/bundle.css",
+    # ssr_mode off: Spaces' server-side rendering lets Gradio's default styles override ours
+    demo.launch(max_file_size="15mb", ssr_mode=False, css_paths=[ROOT / "design/tokens.css", ROOT / "design/bundle.css",
                                                  ROOT / "style.css"],
                 theme=gr.themes.Base(), footer_links=[],
                 head='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'

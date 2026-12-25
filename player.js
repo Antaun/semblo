@@ -71,3 +71,7 @@ document.addEventListener("pause", (event) => {
 document.addEventListener("timeupdate", (event) => {
   if (event.target === chosenAudio()) position(percent(event.target));
 }, true);
+
+// The design has one look; Gradio's dark mode (added from the device setting) makes text unreadable.
+new MutationObserver(() => document.querySelectorAll(".dark").forEach((el) => el.classList.remove("dark")))
+  .observe(document.documentElement, { attributes: true, attributeFilter: ["class"], subtree: true });
