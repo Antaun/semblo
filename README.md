@@ -13,6 +13,8 @@ license: mit
 Find music by how it sounds. Type a description, or upload a short clip, and get the five closest
 tracks from 7,959 freely licensed ones. This is a non-commercial student project.
 
+**[Try it live](https://huggingface.co/spaces/AntaunBobby/semblo)**
+
 ![The Semblo home page: a headline, a search box and a large record](docs/images/landing.png)
 
 ## Contents
@@ -180,8 +182,9 @@ semblo/
 
 ## Deploy
 
-Not published yet. The app is built for a Hugging Face Space on CPU Basic, with the clips in a
-separate dataset repository and fetched as needed. After `hf auth login`, both commands below make
+Live at [huggingface.co/spaces/AntaunBobby/semblo](https://huggingface.co/spaces/AntaunBobby/semblo), on CPU
+Basic, with the clips in a separate
+[dataset repository](https://huggingface.co/datasets/AntaunBobby/semblo-clips) and fetched as needed. After `hf auth login`, both commands below make
 things **public**, and the dataset must go first (about 7.5 GB):
 
 ```bash
