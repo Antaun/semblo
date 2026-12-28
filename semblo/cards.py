@@ -38,7 +38,14 @@ def render_results(table, audio_url, heading="", levels=lambda track_id: ()):
 <section class="sb-deck-player">
   <div class="sb-deck-small">{turntable()}</div><div class="sb-deck-big">{turntable(large=True)}</div>
   <div class="sb-deck-title">{escape(first.title)}</div>
-  <div><span class="deck-artist">{escape(first.artist)}</span> · a needle nearer the centre means a closer match</div>
+  <div><span class="deck-artist">{escape(first.artist)}</span></div>
+  <div class="sb-score-note">A higher score means a closer match. It is not a percentage.</div>
   <input type="range" class="seek" min="0" max="100" step="0.1" value="0" aria-label="Position in the selected track">
 </section>
-<ol class="results sb-deck-list">{cards}</ol></div></div>"""
+<ol class="results sb-deck-list">{cards}</ol></div>
+<div class="sb-notes">
+  <p><strong>Before you reuse a track,</strong> open its licence. BY: credit the artist. NC: no commercial use.
+  ND: no edits, and not as video backing. SA: share your version under the same licence.
+  CC0 and public domain: free to reuse.</p>
+  <p>Titles appear as the artists wrote them, and some contain offensive words.</p>
+</div></div>"""
