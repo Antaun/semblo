@@ -131,6 +131,13 @@ gradio-app, .gradio-container { width: 100% !important; min-width: 0 !important;
 .gradio-container h1.wordmark a, .gradio-container h1.wordmark a:visited, .gradio-container h1.wordmark a:hover { color: var(--white) !important; }
 /* wide screens: size the record by window height, so the title and slider stay on screen */
 @media (min-width: 900px) {
-  #results .sb-deck-big .sb-turntable.sb-turntable-large { width: auto; height: clamp(240px, calc(100vh - 300px), 620px); max-width: 100%; margin: 0; }
+  #results .sb-deck-big .sb-turntable.sb-turntable-large { width: auto; height: clamp(240px, calc(100vh - 330px), 620px); max-width: 100%; margin: 0; }
   #results .sb-deck .sb-deck-title { margin: 0; font-size: clamp(24px, 3.6vh, 36px); line-height: 1.15; }
 }
+
+/* plain-language notes under the results */
+#results .sb-notes { padding: 0 var(--space-16) var(--space-20); font-size: 14px; line-height: 1.5; }
+#results .sb-notes p { margin: 0 0 var(--space-8); max-width: 80ch; color: var(--white); }
+#results .sb-notes strong { color: inherit; }
+@media (min-width: 900px) { #results .sb-notes { padding: 0 56px 40px; } }
+#results .sb-score-note { font-size: 13px; }
